@@ -49,6 +49,8 @@
 - Kafka contracts: Events use the documented envelope with `eventId`,
   `eventType`, `aggregateId`, `aggregateVersion`, `occurredAt`,
   `schemaVersion`, and `payload`.
+- Contract artifacts: OpenAPI contracts and Kafka event schemas affected by
+  this feature are documented under `contracts/`.
 - Idempotency: Consumers can handle duplicate delivery without corrupting the
   Elasticsearch projection.
 - Testing: Each user story is independently testable; domain unit tests and
@@ -60,6 +62,12 @@
 - Scope control: Authentication, Kubernetes, tracing dashboards, Outbox
   Pattern, retries, dead-letter queues, and advanced search are deferred unless
   this spec explicitly includes them.
+- Service boundaries: Initial implementation uses practitioner catalog as the
+  PostgreSQL source-of-truth service and practitioner search as the
+  Elasticsearch projection/search service.
+- Projection flow: Practitioner search updates Elasticsearch from Kafka
+  practitioner events only; polling, manual reindex endpoints, and direct
+  catalog-to-search writes are deferred unless explicitly specified.
 - ADRs: Important architectural decisions are recorded under `docs/adr/` or
   this feature's design documentation.
 
@@ -86,8 +94,8 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Kotlin/Quarkus service
-services/[service-name]/
+# [REMOVE IF UNUSED] Kotlin/Quarkus services
+services/practitioner-catalog/
 ├── build.gradle.kts
 ├── src/main/kotlin/[base/package]/
 │   ├── domain/
@@ -98,6 +106,22 @@ services/[service-name]/
 │       ├── in/rest/
 │       └── out/
 │           ├── persistence/
+│           ├── messaging/
+│           └── search/
+└── src/test/kotlin/[base/package]/
+    ├── domain/
+    └── integration/
+
+services/practitioner-search/
+├── build.gradle.kts
+├── src/main/kotlin/[base/package]/
+│   ├── domain/
+│   ├── application/
+│   │   ├── port/in/
+│   │   └── port/out/
+│   └── adapter/
+│       ├── in/rest/
+│       └── out/
 │           ├── messaging/
 │           └── search/
 └── src/test/kotlin/[base/package]/

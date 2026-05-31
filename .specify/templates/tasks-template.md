@@ -76,6 +76,7 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] T008 Configure OpenAPI documentation and health endpoints
 - [ ] T009 Setup environment configuration management
 - [ ] T010 Record required architectural decisions in ADR files
+- [ ] T011 Document affected OpenAPI contracts and Kafka event schemas under specs/[feature]/contracts/
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -91,18 +92,19 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T011 [P] [US1] Domain unit test for [domain behavior] in services/[service]/src/test/kotlin/[package]/domain/[Name]Test.kt
-- [ ] T012 [P] [US1] PostgreSQL integration test for [persistence behavior] in services/[service]/src/test/kotlin/[package]/integration/[Name]IT.kt
-- [ ] T013 [P] [US1] Kafka/Elasticsearch integration test for projection idempotency in services/[service]/src/test/kotlin/[package]/integration/[Name]IT.kt
+- [ ] T012 [P] [US1] Domain unit test for [domain behavior] in services/[service]/src/test/kotlin/[package]/domain/[Name]Test.kt
+- [ ] T013 [P] [US1] PostgreSQL integration test for [persistence behavior] in services/[service]/src/test/kotlin/[package]/integration/[Name]IT.kt
+- [ ] T014 [P] [US1] Kafka/Elasticsearch integration test for projection idempotency in services/[service]/src/test/kotlin/[package]/integration/[Name]IT.kt
+- [ ] T015 [P] [US1] Contract test for affected OpenAPI endpoint or Kafka event schema in services/[service]/src/test/kotlin/[package]/integration/[Name]IT.kt
 
 ### Implementation for User Story 1
 
-- [ ] T014 [P] [US1] Create [Entity1] domain model in services/[service]/src/main/kotlin/[package]/domain/[Entity1].kt
-- [ ] T015 [P] [US1] Create [Port] in services/[service]/src/main/kotlin/[package]/application/port/[Port].kt
-- [ ] T016 [US1] Implement [UseCase] in services/[service]/src/main/kotlin/[package]/application/[UseCase].kt
-- [ ] T017 [US1] Implement adapter in services/[service]/src/main/kotlin/[package]/adapter/[adapter]/[Name].kt
-- [ ] T018 [US1] Add validation and error handling
-- [ ] T019 [US1] Verify OpenAPI and health endpoint behavior when an HTTP API is involved
+- [ ] T016 [P] [US1] Create [Entity1] domain model in services/[service]/src/main/kotlin/[package]/domain/[Entity1].kt
+- [ ] T017 [P] [US1] Create [Port] in services/[service]/src/main/kotlin/[package]/application/port/[Port].kt
+- [ ] T018 [US1] Implement [UseCase] in services/[service]/src/main/kotlin/[package]/application/[UseCase].kt
+- [ ] T019 [US1] Implement adapter in services/[service]/src/main/kotlin/[package]/adapter/[adapter]/[Name].kt
+- [ ] T020 [US1] Add validation and error handling
+- [ ] T021 [US1] Verify OpenAPI and health endpoint behavior when an HTTP API is involved
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -116,15 +118,15 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T020 [P] [US2] Domain unit test for [domain behavior] in services/[service]/src/test/kotlin/[package]/domain/[Name]Test.kt
-- [ ] T021 [P] [US2] Integration test for [PostgreSQL/Kafka/Elasticsearch interaction] in services/[service]/src/test/kotlin/[package]/integration/[Name]IT.kt
+- [ ] T022 [P] [US2] Domain unit test for [domain behavior] in services/[service]/src/test/kotlin/[package]/domain/[Name]Test.kt
+- [ ] T023 [P] [US2] Integration test for [PostgreSQL/Kafka/Elasticsearch interaction] in services/[service]/src/test/kotlin/[package]/integration/[Name]IT.kt
 
 ### Implementation for User Story 2
 
-- [ ] T022 [P] [US2] Create [Entity] domain model in services/[service]/src/main/kotlin/[package]/domain/[Entity].kt
-- [ ] T023 [US2] Implement [UseCase] in services/[service]/src/main/kotlin/[package]/application/[UseCase].kt
-- [ ] T024 [US2] Implement adapter in services/[service]/src/main/kotlin/[package]/adapter/[adapter]/[Name].kt
-- [ ] T025 [US2] Integrate with User Story 1 components through application ports only, if needed
+- [ ] T024 [P] [US2] Create [Entity] domain model in services/[service]/src/main/kotlin/[package]/domain/[Entity].kt
+- [ ] T025 [US2] Implement [UseCase] in services/[service]/src/main/kotlin/[package]/application/[UseCase].kt
+- [ ] T026 [US2] Implement adapter in services/[service]/src/main/kotlin/[package]/adapter/[adapter]/[Name].kt
+- [ ] T027 [US2] Integrate with User Story 1 components through application ports only, if needed
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -138,14 +140,14 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T026 [P] [US3] Domain unit test for [domain behavior] in services/[service]/src/test/kotlin/[package]/domain/[Name]Test.kt
-- [ ] T027 [P] [US3] Integration test for [PostgreSQL/Kafka/Elasticsearch interaction] in services/[service]/src/test/kotlin/[package]/integration/[Name]IT.kt
+- [ ] T028 [P] [US3] Domain unit test for [domain behavior] in services/[service]/src/test/kotlin/[package]/domain/[Name]Test.kt
+- [ ] T029 [P] [US3] Integration test for [PostgreSQL/Kafka/Elasticsearch interaction] in services/[service]/src/test/kotlin/[package]/integration/[Name]IT.kt
 
 ### Implementation for User Story 3
 
-- [ ] T028 [P] [US3] Create [Entity] domain model in services/[service]/src/main/kotlin/[package]/domain/[Entity].kt
-- [ ] T029 [US3] Implement [UseCase] in services/[service]/src/main/kotlin/[package]/application/[UseCase].kt
-- [ ] T030 [US3] Implement adapter in services/[service]/src/main/kotlin/[package]/adapter/[adapter]/[Name].kt
+- [ ] T030 [P] [US3] Create [Entity] domain model in services/[service]/src/main/kotlin/[package]/domain/[Entity].kt
+- [ ] T031 [US3] Implement [UseCase] in services/[service]/src/main/kotlin/[package]/application/[UseCase].kt
+- [ ] T032 [US3] Implement adapter in services/[service]/src/main/kotlin/[package]/adapter/[adapter]/[Name].kt
 
 **Checkpoint**: All user stories should now be independently functional
 

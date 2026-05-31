@@ -106,10 +106,11 @@ or Elasticsearch integration tests needed for this story]
 - **FR-008**: System MUST treat Elasticsearch as a derived searchable projection only
 - **FR-009**: Kafka events MUST use the documented CareFinder event envelope when messaging is in scope
 - **FR-010**: Event consumers MUST be idempotent when messaging or projections are in scope
+- **FR-011**: Features that change external HTTP APIs or Kafka events MUST document OpenAPI contracts and Kafka event schemas under `contracts/`
 
 *Example of marking unclear requirements:*
 
-- **FR-011**: System MUST retain practitioner data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-012**: System MUST retain practitioner data for [NEEDS CLARIFICATION: retention period not specified]
 
 ### Scope Boundaries
 

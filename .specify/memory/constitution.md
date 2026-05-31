@@ -1,7 +1,12 @@
 <!--
 Sync Impact Report
-Version change: template -> 1.0.0
+Version change: 1.0.0 -> 1.1.0
 Modified principles:
+- Platform and Delivery Constraints clarified with public directory data boundary
+- Platform and Delivery Constraints clarified with initial service boundaries
+- PostgreSQL Authority and Search Projection clarified with practitioner identity rules
+- PostgreSQL Authority and Search Projection clarified with event-driven projection rule
+- Documented Kafka Events and Idempotent Consumers clarified with contract artifact rules
 - Template principle 1 -> I. Kotlin and Quarkus Native APIs
 - Template principle 2 -> II. Hexagonal Microservice Boundaries
 - Template principle 3 -> III. PostgreSQL Authority and Search Projection
@@ -10,6 +15,7 @@ Modified principles:
 Added sections:
 - Platform and Delivery Constraints
 - Development Workflow and Scope Control
+- Clarifications
 Removed sections:
 - Placeholder template guidance
 Templates requiring updates:
@@ -23,6 +29,16 @@ Follow-up TODOs: None
 -->
 
 # CareFinder Constitution
+
+## Clarifications
+
+### Session 2026-05-31
+
+- Q: What healthcare data boundary governs the first implementation? -> A: Public practitioner directory data only; no patient data or PHI in v1.
+- Q: What identifier defines practitioner uniqueness for the first implementation? -> A: Internal practitioner ID plus NPI as canonical external identifier for US practitioners.
+- Q: What service boundaries guide the first implementation? -> A: Two services: practitioner catalog as source of truth and practitioner search as projection.
+- Q: How is the search projection updated in the first implementation? -> A: Event-driven only; practitioner search consumes Kafka practitioner events into Elasticsearch.
+- Q: Where are external HTTP contracts and Kafka event schemas documented? -> A: Document OpenAPI and Kafka event schemas under each feature's `contracts/`.
 
 ## Core Principles
 
@@ -55,6 +71,18 @@ PostgreSQL-backed state and Kafka events. Application behavior MUST NOT depend
 on Elasticsearch as the authoritative record for practitioner identity,
 availability, credentials, or other source data.
 
+Practitioner records MUST have an internal stable practitioner identifier.
+For US practitioners, NPI MUST be stored as the canonical external identifier
+and enforced as unique when present. Kafka `aggregateId` values for practitioner
+events MUST refer to the internal practitioner identifier; event payloads MAY
+include NPI for projection and search use.
+
+The practitioner search projection MUST be updated from Kafka practitioner
+events emitted by the practitioner catalog service. Scheduled PostgreSQL polling,
+manual reindex endpoints, and direct catalog-to-search writes are out of scope
+for the first implementation unless a later specification explicitly introduces
+them with consistency and recovery rules.
+
 Rationale: Separating authority from projection prevents search indexing
 concerns from corrupting transactional correctness.
 
@@ -65,6 +93,11 @@ Every event contract MUST define payload semantics and versioning expectations.
 Consumers MUST be idempotent: duplicate delivery, replay, or out-of-order
 already-applied events MUST NOT corrupt the Elasticsearch projection or produce
 duplicate side effects.
+
+Each feature that changes an external HTTP API or Kafka event contract MUST
+document the OpenAPI contract and Kafka event schema under the feature's
+`contracts/` directory. Contract documentation MUST be specific enough to drive
+contract tests, producer tests, consumer tests, and schema-version review.
 
 Rationale: Kafka is an at-least-once integration boundary. Durable event
 contracts and idempotent consumers are required for a reliable projection.
@@ -86,6 +119,18 @@ Quarkus Dev Services. Specifications and implementation plans MUST prefer the
 smallest useful slice and MUST defer authentication, Kubernetes, tracing
 dashboards, the Outbox Pattern, retries, dead-letter queues, and advanced search
 unless a separate specification explicitly includes them.
+
+The first implementation MUST handle public practitioner directory data only.
+Patient data, protected health information, saved patient searches, appointment
+requests containing patient details, consent workflows, audit trails for patient
+records, and patient-facing account data are out of scope until a separate
+specification introduces explicit privacy, security, and compliance controls.
+
+The first implementation MUST start with two services: a practitioner catalog
+service that owns PostgreSQL-backed writes and practitioner events, and a
+practitioner search service that owns Elasticsearch projection and search APIs.
+Additional services MUST be deferred until a separate specification proves a
+distinct lifecycle, ownership boundary, or scaling need.
 
 Important architectural decisions MUST be documented as ADR files under
 `docs/adr/` or the feature's design documentation. ADRs MUST capture the
@@ -121,4 +166,4 @@ Compliance review is mandatory during specification, planning, task generation,
 and implementation review. Plans that violate a principle MUST either revise the
 approach or document the violation in Complexity Tracking before work proceeds.
 
-**Version**: 1.0.0 | **Ratified**: 2026-05-31 | **Last Amended**: 2026-05-31
+**Version**: 1.1.0 | **Ratified**: 2026-05-31 | **Last Amended**: 2026-05-31

@@ -39,6 +39,7 @@
 - [ ] CHKXXX Domain logic remains independent of infrastructure and framework APIs
 - [ ] CHKXXX PostgreSQL remains the source of truth and Elasticsearch remains a projection
 - [ ] CHKXXX Kafka events use the documented envelope and consumers are idempotent
+- [ ] CHKXXX Affected OpenAPI contracts and Kafka event schemas are documented under `contracts/`
 - [ ] CHKXXX Required domain unit tests and integration tests are represented
 - [ ] CHKXXX Docker Compose or Quarkus Dev Services reproduce local infrastructure
 - [ ] CHKXXX OpenAPI, health endpoints, and ADR needs are covered
