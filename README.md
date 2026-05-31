@@ -51,6 +51,19 @@ Run tests:
 ./gradlew test
 ```
 
+## Planned Black-Box Verification
+
+Feature `002-black-box-integration-tests` adds a second verification layer:
+
+- per-service `@QuarkusTest` integration tests with real PostgreSQL, Kafka, and
+  Elasticsearch;
+- packaged smoke tests with `@QuarkusIntegrationTest`;
+- a dedicated `e2e-tests` module that verifies registration-to-search behavior
+  through HTTP APIs with REST Assured and Awaitility.
+
+See [specs/002-black-box-integration-tests/plan.md](specs/002-black-box-integration-tests/plan.md)
+and [docs/testing/black-box-integration-tests.md](docs/testing/black-box-integration-tests.md).
+
 ## Architecture
 
 ```mermaid
@@ -74,4 +87,4 @@ Elasticsearch with `eventId` as the document ID.
 
 ## Current Feature
 
-See [specs/001-practitioner-search-slice/plan.md](specs/001-practitioner-search-slice/plan.md).
+See [specs/002-black-box-integration-tests/plan.md](specs/002-black-box-integration-tests/plan.md).
