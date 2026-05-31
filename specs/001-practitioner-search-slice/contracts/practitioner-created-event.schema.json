@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://carefinder.local/schemas/practitioner-created-event.schema.json",
+  "title": "PractitionerCreatedEvent",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "aggregateId",
+    "aggregateVersion",
+    "occurredAt",
+    "schemaVersion",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "const": "PractitionerCreated"
+    },
+    "aggregateId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Internal practitioner aggregate id and Kafka message key"
+    },
+    "aggregateVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "const": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "npi",
+        "firstName",
+        "lastName",
+        "specialty",
+        "city",
+        "teleconsultationAvailable"
+      ],
+      "properties": {
+        "npi": {
+          "type": "string",
+          "pattern": "^[0-9]{10}$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "specialty": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "teleconsultationAvailable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

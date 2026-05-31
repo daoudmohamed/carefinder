@@ -1,0 +1,182 @@
+openapi: 3.1.0
+info:
+  title: CareFinder Practitioner API
+  version: 0.1.0
+paths:
+  /practitioners:
+    post:
+      summary: Register a practitioner
+      operationId: registerPractitioner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterPractitionerRequest'
+      responses:
+        '201':
+          description: Practitioner persisted and registration event accepted for publication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PractitionerRegistrationResponse'
+        '400':
+          description: Missing or invalid registration data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Practitioner NPI already registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /practitioners/{npi}:
+    get:
+      summary: Read persisted practitioner by NPI for demonstration
+      operationId: getPractitionerByNpi
+      parameters:
+        - $ref: '#/components/parameters/NpiPath'
+      responses:
+        '200':
+          description: Persisted practitioner
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Practitioner'
+        '404':
+          description: Practitioner not found
+  /demo/practitioners/{npi}/status:
+    get:
+      summary: Read end-to-end demonstration status by NPI
+      operationId: getPractitionerDemoStatus
+      parameters:
+        - $ref: '#/components/parameters/NpiPath'
+      responses:
+        '200':
+          description: Demonstration status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemonstrationStatus'
+        '404':
+          description: Practitioner not found
+  /q/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+components:
+  parameters:
+    NpiPath:
+      name: npi
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: '^[0-9]{10}$'
+  schemas:
+    RegisterPractitionerRequest:
+      type: object
+      required:
+        - npi
+        - firstName
+        - lastName
+        - specialty
+        - city
+        - teleconsultationAvailable
+      properties:
+        npi:
+          type: string
+          pattern: '^[0-9]{10}$'
+        firstName:
+          type: string
+          minLength: 1
+        lastName:
+          type: string
+          minLength: 1
+        specialty:
+          type: string
+          minLength: 1
+        city:
+          type: string
+          minLength: 1
+        teleconsultationAvailable:
+          type: boolean
+    PractitionerRegistrationResponse:
+      type: object
+      required:
+        - practitionerId
+        - npi
+        - persisted
+        - eventAccepted
+      properties:
+        practitionerId:
+          type: string
+          format: uuid
+        npi:
+          type: string
+        persisted:
+          type: boolean
+        eventAccepted:
+          type: boolean
+    Practitioner:
+      type: object
+      required:
+        - practitionerId
+        - npi
+        - firstName
+        - lastName
+        - specialty
+        - city
+        - teleconsultationAvailable
+      properties:
+        practitionerId:
+          type: string
+          format: uuid
+        npi:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        specialty:
+          type: string
+        city:
+          type: string
+        teleconsultationAvailable:
+          type: boolean
+    DemonstrationStatus:
+      type: object
+      required:
+        - npi
+        - persisted
+        - eventEmitted
+        - eventConsumed
+        - projectionUpdated
+        - searchable
+      properties:
+        npi:
+          type: string
+        persisted:
+          type: boolean
+        eventEmitted:
+          type: boolean
+        eventConsumed:
+          type: boolean
+        projectionUpdated:
+          type: boolean
+        searchable:
+          type: boolean
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string
