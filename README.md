@@ -23,6 +23,28 @@ docker compose -f docker/docker-compose.yml up -d
 ./gradlew :apps:practitioner-search-api:quarkusDev
 ```
 
+## Demo Flow
+
+```bash
+curl -s -X POST http://localhost:8080/admin/practitioners \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "practitionerId": "11111111-1111-1111-1111-111111111111",
+    "npi": "1234567890",
+    "firstName": "Ada",
+    "lastName": "Lovelace",
+    "specialty": "Cardiology",
+    "city": "Tunis",
+    "teleconsultationEnabled": true
+  }'
+```
+
+```bash
+curl -s http://localhost:8080/admin/practitioners/11111111-1111-1111-1111-111111111111
+curl -s http://localhost:8082/admin/projections/practitioners/11111111-1111-1111-1111-111111111111
+curl -s 'http://localhost:8082/practitioners/search?specialty=Cardiology&city=Tunis&limit=10&offset=0'
+```
+
 Run tests:
 
 ```bash

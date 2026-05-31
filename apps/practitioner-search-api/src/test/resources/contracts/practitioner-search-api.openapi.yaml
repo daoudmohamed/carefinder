@@ -1,0 +1,152 @@
+openapi: 3.1.0
+info:
+  title: CareFinder Practitioner Search API
+  version: 0.1.0
+paths:
+  /practitioners/search:
+    get:
+      summary: Search practitioners by specialty, city, or both
+      operationId: searchPractitioners
+      parameters:
+        - name: specialty
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 1
+        - name: city
+          in: query
+          required: false
+          schema:
+            type: string
+            minLength: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        '200':
+          description: Ordered paginated practitioner search results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '400':
+          description: No specialty or city filter supplied, or invalid pagination
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /admin/projections/practitioners/{id}:
+    get:
+      summary: Read Elasticsearch practitioner projection by internal id for demonstration
+      operationId: getPractitionerProjectionById
+      parameters:
+        - $ref: '#/components/parameters/PractitionerIdPath'
+      responses:
+        '200':
+          description: Practitioner projection from Elasticsearch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PractitionerProjection'
+        '404':
+          description: Projection not found
+  /q/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+components:
+  parameters:
+    PractitionerIdPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    SearchResponse:
+      type: object
+      required:
+        - items
+        - limit
+        - offset
+        - hasMore
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PractitionerSearchResult'
+        limit:
+          type: integer
+        offset:
+          type: integer
+        hasMore:
+          type: boolean
+    PractitionerSearchResult:
+      type: object
+      required:
+        - practitionerId
+        - displayName
+        - specialty
+        - city
+        - teleconsultationEnabled
+      properties:
+        practitionerId:
+          type: string
+          format: uuid
+        displayName:
+          type: string
+        specialty:
+          type: string
+        city:
+          type: string
+        teleconsultationEnabled:
+          type: boolean
+    PractitionerProjection:
+      type: object
+      required:
+        - practitionerId
+        - displayName
+        - specialty
+        - city
+        - teleconsultationEnabled
+        - aggregateVersion
+      properties:
+        practitionerId:
+          type: string
+          format: uuid
+        displayName:
+          type: string
+        specialty:
+          type: string
+        city:
+          type: string
+        teleconsultationEnabled:
+          type: boolean
+        aggregateVersion:
+          type: integer
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string

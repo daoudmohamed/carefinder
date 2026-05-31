@@ -21,17 +21,17 @@ implemented and tested as an independently demonstrable increment.
 
 **Purpose**: Initialize the Gradle Kotlin DSL monorepo and three runnable Quarkus applications.
 
-- [ ] T001 Create root Gradle settings with `apps:practitioner-api`, `apps:practitioner-indexer`, and `apps:practitioner-search-api` modules in settings.gradle.kts
-- [ ] T002 Create root Gradle convention configuration for Java 21, Kotlin, repositories, and common test dependencies in build.gradle.kts
-- [ ] T003 Create practitioner-api Quarkus Gradle module with REST Jackson, Hibernate ORM Panache Kotlin, Flyway, Kafka, OpenAPI, Health, PostgreSQL, and test dependencies in apps/practitioner-api/build.gradle.kts
-- [ ] T004 Create practitioner-indexer Quarkus Gradle module with Messaging Kafka, Elasticsearch Java Client, Health, and test dependencies in apps/practitioner-indexer/build.gradle.kts
-- [ ] T005 Create practitioner-search-api Quarkus Gradle module with REST Jackson, Elasticsearch Java Client, OpenAPI, Health, and test dependencies in apps/practitioner-search-api/build.gradle.kts
-- [ ] T006 [P] Create practitioner-api hexagonal package directories under apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/domain/model, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/in, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/out, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/service, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/in/rest/admin, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/persistence, and apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/messaging
-- [ ] T007 [P] Create practitioner-indexer hexagonal package directories under apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model, apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/in, apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/out, apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/service, apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/in/messaging, and apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/out/elasticsearch
-- [ ] T008 [P] Create practitioner-search-api hexagonal package directories under apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/domain/model, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/in, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/out, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/service, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/admin, and apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/out/elasticsearch
-- [ ] T009 Add PostgreSQL and Kafka local infrastructure properties to apps/practitioner-api/src/main/resources/application.properties
-- [ ] T010 Add Kafka and Elasticsearch local infrastructure properties to apps/practitioner-indexer/src/main/resources/application.properties
-- [ ] T011 Add Elasticsearch local infrastructure properties to apps/practitioner-search-api/src/main/resources/application.properties
+- [X] T001 Create root Gradle settings with `apps:practitioner-api`, `apps:practitioner-indexer`, and `apps:practitioner-search-api` modules in settings.gradle.kts
+- [X] T002 Create root Gradle convention configuration for Java 21, Kotlin, repositories, and common test dependencies in build.gradle.kts
+- [X] T003 Create practitioner-api Quarkus Gradle module with REST Jackson, Hibernate ORM Panache Kotlin, Flyway, Kafka, OpenAPI, Health, PostgreSQL, and test dependencies in apps/practitioner-api/build.gradle.kts
+- [X] T004 Create practitioner-indexer Quarkus Gradle module with Messaging Kafka, Elasticsearch Java Client, Health, and test dependencies in apps/practitioner-indexer/build.gradle.kts
+- [X] T005 Create practitioner-search-api Quarkus Gradle module with REST Jackson, Elasticsearch Java Client, OpenAPI, Health, and test dependencies in apps/practitioner-search-api/build.gradle.kts
+- [X] T006 [P] Create practitioner-api hexagonal package directories under apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/domain/model, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/in, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/out, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/service, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/in/rest/admin, apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/persistence, and apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/messaging
+- [X] T007 [P] Create practitioner-indexer hexagonal package directories under apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model, apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/in, apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/out, apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/service, apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/in/messaging, and apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/out/elasticsearch
+- [X] T008 [P] Create practitioner-search-api hexagonal package directories under apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/domain/model, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/in, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/out, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/service, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest, apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/admin, and apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/out/elasticsearch
+- [X] T009 Add PostgreSQL and Kafka local infrastructure properties to apps/practitioner-api/src/main/resources/application.properties
+- [X] T010 Add Kafka and Elasticsearch local infrastructure properties to apps/practitioner-indexer/src/main/resources/application.properties
+- [X] T011 Add Elasticsearch local infrastructure properties to apps/practitioner-search-api/src/main/resources/application.properties
 
 ---
 
@@ -41,22 +41,22 @@ implemented and tested as an independently demonstrable increment.
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T012 [P] Create practitioner API OpenAPI contract test fixture from specs/001-practitioner-search-slice/contracts/practitioner-api.openapi.yaml in apps/practitioner-api/src/test/resources/contracts/practitioner-api.openapi.yaml
-- [ ] T013 [P] Create practitioner search API OpenAPI contract test fixture from specs/001-practitioner-search-slice/contracts/practitioner-search-api.openapi.yaml in apps/practitioner-search-api/src/test/resources/contracts/practitioner-search-api.openapi.yaml
-- [ ] T014 [P] Create shared PractitionerCreated event schema test fixture from contracts/kafka/practitioner-created-event.schema.json in apps/practitioner-api/src/test/resources/contracts/practitioner-created-event.schema.json
-- [ ] T015 [P] Create shared PractitionerCreated event schema test fixture from contracts/kafka/practitioner-created-event.schema.json in apps/practitioner-indexer/src/test/resources/contracts/practitioner-created-event.schema.json
-- [ ] T016 Create Flyway migration for practitioners with unique practitionerId and unique NPI plus emitted practitioner events tables in apps/practitioner-api/src/main/resources/db/migration/V1__create_practitioner_tables.sql
-- [ ] T017 Create Elasticsearch practitioners index mapping including practitionerId, displayName, specialty, city, teleconsultationEnabled, aggregateVersion, lastEventId, and projectedAt in apps/practitioner-indexer/src/main/resources/elasticsearch/practitioners-index.json
-- [ ] T018 Create Elasticsearch processed-practitioner-events index mapping including eventId, aggregateId, aggregateVersion, eventType, and processedAt in apps/practitioner-indexer/src/main/resources/elasticsearch/processed-practitioner-events-index.json
-- [ ] T019 [P] Create framework-free event envelope domain model in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/domain/model/EventEnvelope.kt
-- [ ] T020 [P] Create matching framework-free event envelope domain model in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model/EventEnvelope.kt
-- [ ] T021 [P] Create practitioner created payload model with practitionerId and teleconsultationEnabled in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/domain/model/PractitionerCreatedPayload.kt
-- [ ] T022 [P] Create practitioner created payload model with practitionerId and teleconsultationEnabled in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model/PractitionerCreatedPayload.kt
-- [ ] T023 [P] Create shared test container resource for PostgreSQL and Kafka in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/PractitionerApiTestResource.kt
-- [ ] T024 [P] Create shared test container resource for Kafka and Elasticsearch in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/PractitionerIndexerTestResource.kt
-- [ ] T025 [P] Create shared test container resource for Elasticsearch in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/PractitionerSearchTestResource.kt
-- [ ] T026 Verify Docker Compose service names and ports match application properties in docker/docker-compose.yml
-- [ ] T027 Verify Kafka schema evolution expectations and Schema Registry deferral are documented in docs/kafka/practitioner-created-event.md
+- [X] T012 [P] Create practitioner API OpenAPI contract test fixture from specs/001-practitioner-search-slice/contracts/practitioner-api.openapi.yaml in apps/practitioner-api/src/test/resources/contracts/practitioner-api.openapi.yaml
+- [X] T013 [P] Create practitioner search API OpenAPI contract test fixture from specs/001-practitioner-search-slice/contracts/practitioner-search-api.openapi.yaml in apps/practitioner-search-api/src/test/resources/contracts/practitioner-search-api.openapi.yaml
+- [X] T014 [P] Create shared PractitionerCreated event schema test fixture from contracts/kafka/practitioner-created-event.schema.json in apps/practitioner-api/src/test/resources/contracts/practitioner-created-event.schema.json
+- [X] T015 [P] Create shared PractitionerCreated event schema test fixture from contracts/kafka/practitioner-created-event.schema.json in apps/practitioner-indexer/src/test/resources/contracts/practitioner-created-event.schema.json
+- [X] T016 Create Flyway migration for practitioners with unique practitionerId and unique NPI plus emitted practitioner events tables in apps/practitioner-api/src/main/resources/db/migration/V1__create_practitioner_tables.sql
+- [X] T017 Create Elasticsearch practitioners index mapping including practitionerId, displayName, specialty, city, teleconsultationEnabled, aggregateVersion, lastEventId, and projectedAt in apps/practitioner-indexer/src/main/resources/elasticsearch/practitioners-index.json
+- [X] T018 Create Elasticsearch processed-practitioner-events index mapping including eventId, aggregateId, aggregateVersion, eventType, and processedAt in apps/practitioner-indexer/src/main/resources/elasticsearch/processed-practitioner-events-index.json
+- [X] T019 [P] Create framework-free event envelope domain model in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/domain/model/EventEnvelope.kt
+- [X] T020 [P] Create matching framework-free event envelope domain model in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model/EventEnvelope.kt
+- [X] T021 [P] Create practitioner created payload model with practitionerId and teleconsultationEnabled in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/domain/model/PractitionerCreatedPayload.kt
+- [X] T022 [P] Create practitioner created payload model with practitionerId and teleconsultationEnabled in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model/PractitionerCreatedPayload.kt
+- [X] T023 [P] Create shared test container resource for PostgreSQL and Kafka in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/PractitionerApiTestResource.kt
+- [X] T024 [P] Create shared test container resource for Kafka and Elasticsearch in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/PractitionerIndexerTestResource.kt
+- [X] T025 [P] Create shared test container resource for Elasticsearch in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/PractitionerSearchTestResource.kt
+- [X] T026 Verify Docker Compose service names and ports match application properties in docker/docker-compose.yml
+- [X] T027 Verify Kafka schema evolution expectations and Schema Registry deferral are documented in docs/kafka/practitioner-created-event.md
 
 **Checkpoint**: Foundation ready; all user story implementation can start from stable contracts and infrastructure.
 
@@ -70,27 +70,27 @@ implemented and tested as an independently demonstrable increment.
 
 ### Tests for User Story 1
 
-- [ ] T028 [P] [US1] Create domain unit tests for practitioner identifier, NPI, required fields, display name, and duplicate validation behavior in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/domain/model/PractitionerRegistrationTest.kt
-- [ ] T029 [P] [US1] Create PostgreSQL integration test for successful practitioner persistence plus duplicate practitioner identifier and duplicate NPI rejection in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/PractitionerPersistenceIT.kt
-- [ ] T030 [P] [US1] Create Kafka producer integration test for PractitionerCreated envelope, payload snapshot, aggregateId message key, and producer-side schema validation against contracts/kafka/practitioner-created-event.schema.json in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/PractitionerCreatedProducerIT.kt
-- [ ] T031 [P] [US1] Create REST contract integration test for POST /admin/practitioners, GET /admin/practitioners/{id}, validation errors, and conflict errors in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/PractitionerAdminResourceIT.kt
+- [X] T028 [P] [US1] Create domain unit tests for practitioner identifier, NPI, required fields, display name, and duplicate validation behavior in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/domain/model/PractitionerRegistrationTest.kt
+- [X] T029 [P] [US1] Create PostgreSQL integration test for successful practitioner persistence plus duplicate practitioner identifier and duplicate NPI rejection in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/PractitionerPersistenceIT.kt
+- [X] T030 [P] [US1] Create Kafka producer integration test for PractitionerCreated envelope, payload snapshot, aggregateId message key, and producer-side schema validation against contracts/kafka/practitioner-created-event.schema.json in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/PractitionerCreatedProducerIT.kt
+- [X] T031 [P] [US1] Create REST contract integration test for POST /admin/practitioners, GET /admin/practitioners/{id}, validation errors, and conflict errors in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/PractitionerAdminResourceIT.kt
 
 ### Implementation for User Story 1
 
-- [ ] T032 [P] [US1] Create framework-free Practitioner aggregate with practitionerId, NPI, and validation functions in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/domain/model/Practitioner.kt
-- [ ] T033 [P] [US1] Create RegisterPractitionerCommand and RegisterPractitionerResult models in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/in/RegisterPractitionerUseCase.kt
-- [ ] T034 [P] [US1] Create GetPractitionerQuery output model and inbound port in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/in/GetPractitionerUseCase.kt
-- [ ] T035 [P] [US1] Create practitioner persistence output port in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/out/PractitionerRepository.kt
-- [ ] T036 [P] [US1] Create practitioner event publisher output port in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/out/PractitionerEventPublisher.kt
-- [ ] T037 [US1] Implement registration application service coordinating validation, persistence, and event publication in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/service/RegisterPractitionerService.kt
-- [ ] T038 [US1] Implement persisted practitioner lookup service in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/service/GetPractitionerService.kt
-- [ ] T039 [US1] Implement Panache persistence entity and mapper in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/persistence/PractitionerEntity.kt
-- [ ] T040 [US1] Implement PostgreSQL practitioner repository adapter in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/persistence/PanachePractitionerRepository.kt
-- [ ] T041 [US1] Implement Kafka practitioner event publisher adapter with aggregateId as key in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/messaging/KafkaPractitionerEventPublisher.kt
-- [ ] T042 [US1] Implement admin REST request/response DTOs for practitioner registration and lookup in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/in/rest/admin/PractitionerAdminDtos.kt
-- [ ] T043 [US1] Implement admin REST resource for POST /admin/practitioners and GET /admin/practitioners/{id} in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/in/rest/admin/PractitionerAdminResource.kt
-- [ ] T044 [US1] Implement REST exception mapper for validation and duplicate identifier errors in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/in/rest/admin/ApiExceptionMapper.kt
-- [ ] T045 [US1] Configure practitioner-api OpenAPI metadata and health checks in apps/practitioner-api/src/main/resources/application.properties
+- [X] T032 [P] [US1] Create framework-free Practitioner aggregate with practitionerId, NPI, and validation functions in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/domain/model/Practitioner.kt
+- [X] T033 [P] [US1] Create RegisterPractitionerCommand and RegisterPractitionerResult models in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/in/RegisterPractitionerUseCase.kt
+- [X] T034 [P] [US1] Create GetPractitionerQuery output model and inbound port in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/in/GetPractitionerUseCase.kt
+- [X] T035 [P] [US1] Create practitioner persistence output port in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/out/PractitionerRepository.kt
+- [X] T036 [P] [US1] Create practitioner event publisher output port in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/port/out/PractitionerEventPublisher.kt
+- [X] T037 [US1] Implement registration application service coordinating validation, persistence, and event publication in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/service/RegisterPractitionerService.kt
+- [X] T038 [US1] Implement persisted practitioner lookup service in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/application/service/GetPractitionerService.kt
+- [X] T039 [US1] Implement Panache persistence entity and mapper in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/persistence/PractitionerEntity.kt
+- [X] T040 [US1] Implement PostgreSQL practitioner repository adapter in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/persistence/PanachePractitionerRepository.kt
+- [X] T041 [US1] Implement Kafka practitioner event publisher adapter with aggregateId as key in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/out/messaging/KafkaPractitionerEventPublisher.kt
+- [X] T042 [US1] Implement admin REST request/response DTOs for practitioner registration and lookup in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/in/rest/admin/PractitionerAdminDtos.kt
+- [X] T043 [US1] Implement admin REST resource for POST /admin/practitioners and GET /admin/practitioners/{id} in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/in/rest/admin/PractitionerAdminResource.kt
+- [X] T044 [US1] Implement REST exception mapper for validation and duplicate identifier errors in apps/practitioner-api/src/main/kotlin/com/carefinder/practitioner/api/adapter/in/rest/admin/ApiExceptionMapper.kt
+- [X] T045 [US1] Configure practitioner-api OpenAPI metadata and health checks in apps/practitioner-api/src/main/resources/application.properties
 
 **Checkpoint**: US1 is independently functional when registration persists the practitioner, emits a valid event, rejects invalid input, exposes persisted lookup, and exposes health/OpenAPI.
 
@@ -104,21 +104,21 @@ implemented and tested as an independently demonstrable increment.
 
 ### Tests for User Story 2
 
-- [ ] T046 [P] [US2] Create domain unit tests for search criteria validation, display-name ordering, and pagination rules in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/domain/model/PractitionerSearchTest.kt
-- [ ] T047 [P] [US2] Create Elasticsearch integration test for specialty-only, city-only, combined filters, empty results, sorting, and pagination in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/PractitionerSearchRepositoryIT.kt
-- [ ] T048 [P] [US2] Create REST contract integration test for GET /practitioners/search success and validation errors in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/PractitionerSearchResourceIT.kt
+- [X] T046 [P] [US2] Create domain unit tests for search criteria validation, display-name ordering, and pagination rules in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/domain/model/PractitionerSearchTest.kt
+- [X] T047 [P] [US2] Create Elasticsearch integration test for specialty-only, city-only, combined filters, empty results, sorting, and pagination in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/PractitionerSearchRepositoryIT.kt
+- [X] T048 [P] [US2] Create REST contract integration test for GET /practitioners/search success and validation errors in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/PractitionerSearchResourceIT.kt
 
 ### Implementation for User Story 2
 
-- [ ] T049 [P] [US2] Create framework-free search criteria, page request, page result, and search result domain models in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/domain/model/PractitionerSearchModels.kt
-- [ ] T050 [P] [US2] Create search practitioners inbound port in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/in/SearchPractitionersUseCase.kt
-- [ ] T051 [P] [US2] Create practitioner search output port in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/out/PractitionerSearchRepository.kt
-- [ ] T052 [US2] Implement search application service validating filters and pagination in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/service/SearchPractitionersService.kt
-- [ ] T053 [US2] Implement Elasticsearch query adapter for exact case-insensitive specialty/city filters and deterministic display-name sorting in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/out/elasticsearch/ElasticsearchPractitionerSearchRepository.kt
-- [ ] T054 [US2] Implement REST DTOs for search request parameters and paginated responses in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/PractitionerSearchDtos.kt
-- [ ] T055 [US2] Implement REST resource for GET /practitioners/search in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/PractitionerSearchResource.kt
-- [ ] T056 [US2] Implement REST exception mapper for missing filters and invalid pagination in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/SearchExceptionMapper.kt
-- [ ] T057 [US2] Configure practitioner-search-api OpenAPI metadata and health checks in apps/practitioner-search-api/src/main/resources/application.properties
+- [X] T049 [P] [US2] Create framework-free search criteria, page request, page result, and search result domain models in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/domain/model/PractitionerSearchModels.kt
+- [X] T050 [P] [US2] Create search practitioners inbound port in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/in/SearchPractitionersUseCase.kt
+- [X] T051 [P] [US2] Create practitioner search output port in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/out/PractitionerSearchRepository.kt
+- [X] T052 [US2] Implement search application service validating filters and pagination in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/service/SearchPractitionersService.kt
+- [X] T053 [US2] Implement Elasticsearch query adapter for exact case-insensitive specialty/city filters and deterministic display-name sorting in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/out/elasticsearch/ElasticsearchPractitionerSearchRepository.kt
+- [X] T054 [US2] Implement REST DTOs for search request parameters and paginated responses in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/PractitionerSearchDtos.kt
+- [X] T055 [US2] Implement REST resource for GET /practitioners/search in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/PractitionerSearchResource.kt
+- [X] T056 [US2] Implement REST exception mapper for missing filters and invalid pagination in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/SearchExceptionMapper.kt
+- [X] T057 [US2] Configure practitioner-search-api OpenAPI metadata and health checks in apps/practitioner-search-api/src/main/resources/application.properties
 
 **Checkpoint**: US2 is independently functional when seeded projection documents can be searched with deterministic ordering and pagination.
 
@@ -132,35 +132,35 @@ implemented and tested as an independently demonstrable increment.
 
 ### Tests for User Story 3
 
-- [ ] T058 [P] [US3] Create indexer domain unit tests for projection document mapping, processed-event mapping, and aggregateVersion stale overwrite protection in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/domain/model/PractitionerProjectionTest.kt
-- [ ] T059 [P] [US3] Create consumer-side schema compatibility test against contracts/kafka/practitioner-created-event.schema.json in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/PractitionerCreatedSchemaCompatibilityIT.kt
-- [ ] T060 [P] [US3] Create consumer deserialization test proving successful deserialization of a valid PractitionerCreated event in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/PractitionerCreatedDeserializationIT.kt
-- [ ] T061 [P] [US3] Create invalid event rejection test proving malformed or schema-invalid PractitionerCreated events are rejected explicitly in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/InvalidPractitionerCreatedEventIT.kt
-- [ ] T062 [P] [US3] Create Kafka consumer and Elasticsearch projection integration test proving valid first delivery updates the practitioner projection and records eventId durably in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/PractitionerCreatedConsumerIT.kt
-- [ ] T063 [P] [US3] Create duplicate delivery idempotency integration test proving duplicate events do not corrupt the projection in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/ProjectionDuplicateDeliveryIT.kt
-- [ ] T064 [P] [US3] Create restart-safe idempotency integration test proving duplicate delivery remains safe after indexer restart because processed-practitioner-events is durable in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/ProjectionRestartIdempotencyIT.kt
-- [ ] T065 [P] [US3] Create stale aggregateVersion integration test proving an older aggregateVersion cannot overwrite a newer projection in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/ProjectionVersionOrderingIT.kt
-- [ ] T066 [P] [US3] Create projection admin REST integration test for GET /admin/projections/practitioners/{id} reading Elasticsearch directly in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/ProjectionAdminResourceIT.kt
-- [ ] T067 [US3] Create end-to-end integration test covering POST /admin/practitioners, GET /admin/practitioners/{id}, projection polling through GET /admin/projections/practitioners/{id}, and GET /practitioners/search in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/PractitionerVerticalSliceIT.kt
+- [X] T058 [P] [US3] Create indexer domain unit tests for projection document mapping, processed-event mapping, and aggregateVersion stale overwrite protection in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/domain/model/PractitionerProjectionTest.kt
+- [X] T059 [P] [US3] Create consumer-side schema compatibility test against contracts/kafka/practitioner-created-event.schema.json in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/PractitionerCreatedSchemaCompatibilityIT.kt
+- [X] T060 [P] [US3] Create consumer deserialization test proving successful deserialization of a valid PractitionerCreated event in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/PractitionerCreatedDeserializationIT.kt
+- [X] T061 [P] [US3] Create invalid event rejection test proving malformed or schema-invalid PractitionerCreated events are rejected explicitly in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/InvalidPractitionerCreatedEventIT.kt
+- [X] T062 [P] [US3] Create Kafka consumer and Elasticsearch projection integration test proving valid first delivery updates the practitioner projection and records eventId durably in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/PractitionerCreatedConsumerIT.kt
+- [X] T063 [P] [US3] Create duplicate delivery idempotency integration test proving duplicate events do not corrupt the projection in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/ProjectionDuplicateDeliveryIT.kt
+- [X] T064 [P] [US3] Create restart-safe idempotency integration test proving duplicate delivery remains safe after indexer restart because processed-practitioner-events is durable in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/ProjectionRestartIdempotencyIT.kt
+- [X] T065 [P] [US3] Create stale aggregateVersion integration test proving an older aggregateVersion cannot overwrite a newer projection in apps/practitioner-indexer/src/test/kotlin/com/carefinder/practitioner/indexer/integration/ProjectionVersionOrderingIT.kt
+- [X] T066 [P] [US3] Create projection admin REST integration test for GET /admin/projections/practitioners/{id} reading Elasticsearch directly in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/ProjectionAdminResourceIT.kt
+- [X] T067 [US3] Create end-to-end integration test covering POST /admin/practitioners, GET /admin/practitioners/{id}, projection polling through GET /admin/projections/practitioners/{id}, and GET /practitioners/search in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/PractitionerVerticalSliceIT.kt
 
 ### Implementation for User Story 3
 
-- [ ] T068 [P] [US3] Create framework-free projection document model and mapper with aggregateVersion in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model/PractitionerProjection.kt
-- [ ] T069 [P] [US3] Create framework-free processed practitioner event model in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model/ProcessedPractitionerEvent.kt
-- [ ] T070 [P] [US3] Create projection event handling inbound port in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/in/ProjectPractitionerUseCase.kt
-- [ ] T071 [P] [US3] Create processed event output port in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/out/ProcessedEventRepository.kt
-- [ ] T072 [P] [US3] Create practitioner projection output port in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/out/PractitionerProjectionRepository.kt
-- [ ] T073 [US3] Implement idempotent projection application service with the six-step processed-practitioner-events and aggregateVersion algorithm in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/service/ProjectPractitionerService.kt
-- [ ] T074 [US3] Implement Kafka consumer adapter for PractitionerCreated events and explicit invalid event rejection in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/in/messaging/PractitionerCreatedConsumer.kt
-- [ ] T075 [US3] Implement Elasticsearch practitioners projection repository adapter with upsert by practitionerId and aggregateVersion inspection in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/out/elasticsearch/ElasticsearchPractitionerProjectionRepository.kt
-- [ ] T076 [US3] Implement Elasticsearch processed event repository adapter backed by processed-practitioner-events using eventId as document ID in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/out/elasticsearch/ElasticsearchProcessedEventRepository.kt
-- [ ] T077 [US3] Configure practitioner-indexer Kafka channel, Elasticsearch client, index mappings, and health checks in apps/practitioner-indexer/src/main/resources/application.properties
-- [ ] T078 [P] [US3] Create projection lookup inbound port in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/in/GetPractitionerProjectionUseCase.kt
-- [ ] T079 [P] [US3] Create projection lookup output port in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/out/PractitionerProjectionRepository.kt
-- [ ] T080 [US3] Implement projection lookup application service in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/service/GetPractitionerProjectionService.kt
-- [ ] T081 [US3] Implement Elasticsearch projection lookup repository for GET /admin/projections/practitioners/{id} in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/out/elasticsearch/ElasticsearchPractitionerProjectionRepository.kt
-- [ ] T082 [US3] Implement admin REST DTOs for projection lookup in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/admin/ProjectionAdminDtos.kt
-- [ ] T083 [US3] Implement admin REST resource for GET /admin/projections/practitioners/{id} in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/admin/ProjectionAdminResource.kt
+- [X] T068 [P] [US3] Create framework-free projection document model and mapper with aggregateVersion in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model/PractitionerProjection.kt
+- [X] T069 [P] [US3] Create framework-free processed practitioner event model in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/domain/model/ProcessedPractitionerEvent.kt
+- [X] T070 [P] [US3] Create projection event handling inbound port in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/in/ProjectPractitionerUseCase.kt
+- [X] T071 [P] [US3] Create processed event output port in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/out/ProcessedEventRepository.kt
+- [X] T072 [P] [US3] Create practitioner projection output port in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/port/out/PractitionerProjectionRepository.kt
+- [X] T073 [US3] Implement idempotent projection application service with the six-step processed-practitioner-events and aggregateVersion algorithm in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/application/service/ProjectPractitionerService.kt
+- [X] T074 [US3] Implement Kafka consumer adapter for PractitionerCreated events and explicit invalid event rejection in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/in/messaging/PractitionerCreatedConsumer.kt
+- [X] T075 [US3] Implement Elasticsearch practitioners projection repository adapter with upsert by practitionerId and aggregateVersion inspection in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/out/elasticsearch/ElasticsearchPractitionerProjectionRepository.kt
+- [X] T076 [US3] Implement Elasticsearch processed event repository adapter backed by processed-practitioner-events using eventId as document ID in apps/practitioner-indexer/src/main/kotlin/com/carefinder/practitioner/indexer/adapter/out/elasticsearch/ElasticsearchProcessedEventRepository.kt
+- [X] T077 [US3] Configure practitioner-indexer Kafka channel, Elasticsearch client, index mappings, and health checks in apps/practitioner-indexer/src/main/resources/application.properties
+- [X] T078 [P] [US3] Create projection lookup inbound port in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/in/GetPractitionerProjectionUseCase.kt
+- [X] T079 [P] [US3] Create projection lookup output port in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/port/out/PractitionerProjectionRepository.kt
+- [X] T080 [US3] Implement projection lookup application service in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/application/service/GetPractitionerProjectionService.kt
+- [X] T081 [US3] Implement Elasticsearch projection lookup repository for GET /admin/projections/practitioners/{id} in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/out/elasticsearch/ElasticsearchPractitionerProjectionRepository.kt
+- [X] T082 [US3] Implement admin REST DTOs for projection lookup in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/admin/ProjectionAdminDtos.kt
+- [X] T083 [US3] Implement admin REST resource for GET /admin/projections/practitioners/{id} in apps/practitioner-search-api/src/main/kotlin/com/carefinder/practitioner/search/adapter/in/rest/admin/ProjectionAdminResource.kt
 
 **Checkpoint**: US3 is functional when the complete asynchronous path can be demonstrated and duplicate event delivery is durably idempotent.
 
@@ -170,13 +170,13 @@ implemented and tested as an independently demonstrable increment.
 
 **Purpose**: Final verification, documentation, and scope guardrails.
 
-- [ ] T084 [P] Update README startup and demonstration commands with final ports and sample requests in README.md
-- [ ] T085 [P] Update quickstart verification flow with sample registration, PostgreSQL persistence lookup, projection polling, and search requests in specs/001-practitioner-search-slice/quickstart.md
-- [ ] T086 [P] Verify OpenAPI generated output matches contract intent for practitioner-api in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/OpenApiContractIT.kt
-- [ ] T087 [P] Verify OpenAPI generated output matches contract intent for practitioner-search-api in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/OpenApiContractIT.kt
-- [ ] T088 [P] Verify ADR 0004 documents the non-atomic Elasticsearch write caveat and verify no MVP implementation tasks introduce practitioner-api Elasticsearch reads, authentication, Kubernetes, Outbox Pattern, dead-letter queues, retries, frontend, Schema Registry infrastructure, or advanced tracing dashboard in docs/adr/0004-durable-indexer-idempotency.md and specs/001-practitioner-search-slice/plan.md
-- [ ] T089 Run the full Gradle verification suite and fix failures in build.gradle.kts
-- [ ] T090 Run Docker Compose local infrastructure validation and update docker/docker-compose.yml if needed
+- [X] T084 [P] Update README startup and demonstration commands with final ports and sample requests in README.md
+- [X] T085 [P] Update quickstart verification flow with sample registration, PostgreSQL persistence lookup, projection polling, and search requests in specs/001-practitioner-search-slice/quickstart.md
+- [X] T086 [P] Verify OpenAPI generated output matches contract intent for practitioner-api in apps/practitioner-api/src/test/kotlin/com/carefinder/practitioner/api/integration/OpenApiContractIT.kt
+- [X] T087 [P] Verify OpenAPI generated output matches contract intent for practitioner-search-api in apps/practitioner-search-api/src/test/kotlin/com/carefinder/practitioner/search/integration/OpenApiContractIT.kt
+- [X] T088 [P] Verify ADR 0004 documents the non-atomic Elasticsearch write caveat and verify no MVP implementation tasks introduce practitioner-api Elasticsearch reads, authentication, Kubernetes, Outbox Pattern, dead-letter queues, retries, frontend, Schema Registry infrastructure, or advanced tracing dashboard in docs/adr/0004-durable-indexer-idempotency.md and specs/001-practitioner-search-slice/plan.md
+- [X] T089 Run the full Gradle verification suite and fix failures in build.gradle.kts
+- [X] T090 Run Docker Compose local infrastructure validation and update docker/docker-compose.yml if needed
 
 ---
 

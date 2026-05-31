@@ -1,0 +1,25 @@
+{
+  "mappings": {
+    "properties": {
+      "practitionerId": { "type": "keyword" },
+      "displayName": { "type": "keyword", "normalizer": "lowercase" },
+      "specialty": { "type": "keyword", "normalizer": "lowercase" },
+      "city": { "type": "keyword", "normalizer": "lowercase" },
+      "teleconsultationEnabled": { "type": "boolean" },
+      "aggregateVersion": { "type": "long" },
+      "lastEventId": { "type": "keyword" },
+      "projectedAt": { "type": "date" }
+    }
+  },
+  "settings": {
+    "analysis": {
+      "normalizer": {
+        "lowercase": {
+          "type": "custom",
+          "filter": ["lowercase"]
+        }
+      }
+    }
+  }
+}
+

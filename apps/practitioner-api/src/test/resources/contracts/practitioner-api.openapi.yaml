@@ -1,0 +1,149 @@
+openapi: 3.1.0
+info:
+  title: CareFinder Practitioner API
+  version: 0.1.0
+paths:
+  /admin/practitioners:
+    post:
+      summary: Register a practitioner
+      operationId: registerPractitioner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterPractitionerRequest'
+      responses:
+        '201':
+          description: Practitioner persisted and registration event accepted for publication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PractitionerRegistrationResponse'
+        '400':
+          description: Missing or invalid registration data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Practitioner identifier or NPI already registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /admin/practitioners/{id}:
+    get:
+      summary: Read persisted practitioner by internal id for demonstration
+      operationId: getPractitionerById
+      parameters:
+        - $ref: '#/components/parameters/PractitionerIdPath'
+      responses:
+        '200':
+          description: Persisted practitioner from PostgreSQL
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Practitioner'
+        '404':
+          description: Practitioner not found
+  /q/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+components:
+  parameters:
+    PractitionerIdPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    RegisterPractitionerRequest:
+      type: object
+      required:
+        - practitionerId
+        - npi
+        - firstName
+        - lastName
+        - specialty
+        - city
+        - teleconsultationEnabled
+      properties:
+        practitionerId:
+          type: string
+          format: uuid
+        npi:
+          type: string
+          pattern: '^[0-9]{10}$'
+        firstName:
+          type: string
+          minLength: 1
+        lastName:
+          type: string
+          minLength: 1
+        specialty:
+          type: string
+          minLength: 1
+        city:
+          type: string
+          minLength: 1
+        teleconsultationEnabled:
+          type: boolean
+    PractitionerRegistrationResponse:
+      type: object
+      required:
+        - practitionerId
+        - npi
+        - persisted
+        - eventAccepted
+      properties:
+        practitionerId:
+          type: string
+          format: uuid
+        npi:
+          type: string
+        persisted:
+          type: boolean
+        eventAccepted:
+          type: boolean
+    Practitioner:
+      type: object
+      required:
+        - practitionerId
+        - npi
+        - firstName
+        - lastName
+        - specialty
+        - city
+        - teleconsultationEnabled
+      properties:
+        practitionerId:
+          type: string
+          format: uuid
+        npi:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        specialty:
+          type: string
+        city:
+          type: string
+        teleconsultationEnabled:
+          type: boolean
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string

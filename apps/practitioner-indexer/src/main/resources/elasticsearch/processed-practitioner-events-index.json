@@ -1,0 +1,12 @@
+{
+  "mappings": {
+    "properties": {
+      "eventId": { "type": "keyword" },
+      "aggregateId": { "type": "keyword" },
+      "aggregateVersion": { "type": "long" },
+      "eventType": { "type": "keyword" },
+      "processedAt": { "type": "date" }
+    }
+  }
+}
+
