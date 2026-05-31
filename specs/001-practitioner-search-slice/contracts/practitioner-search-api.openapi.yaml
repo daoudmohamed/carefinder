@@ -48,6 +48,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /admin/projections/practitioners/{id}:
+    get:
+      summary: Read Elasticsearch practitioner projection by internal id for demonstration
+      operationId: getPractitionerProjectionById
+      parameters:
+        - $ref: '#/components/parameters/PractitionerIdPath'
+      responses:
+        '200':
+          description: Practitioner projection from Elasticsearch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PractitionerProjection'
+        '404':
+          description: Projection not found
   /q/health:
     get:
       summary: Health check
@@ -55,6 +70,14 @@ paths:
         '200':
           description: Service is healthy
 components:
+  parameters:
+    PractitionerIdPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
   schemas:
     SearchResponse:
       type: object
@@ -77,22 +100,46 @@ components:
     PractitionerSearchResult:
       type: object
       required:
-        - npi
+        - practitionerId
         - displayName
         - specialty
         - city
-        - teleconsultationAvailable
+        - teleconsultationEnabled
       properties:
-        npi:
+        practitionerId:
           type: string
+          format: uuid
         displayName:
           type: string
         specialty:
           type: string
         city:
           type: string
-        teleconsultationAvailable:
+        teleconsultationEnabled:
           type: boolean
+    PractitionerProjection:
+      type: object
+      required:
+        - practitionerId
+        - displayName
+        - specialty
+        - city
+        - teleconsultationEnabled
+        - aggregateVersion
+      properties:
+        practitionerId:
+          type: string
+          format: uuid
+        displayName:
+          type: string
+        specialty:
+          type: string
+        city:
+          type: string
+        teleconsultationEnabled:
+          type: boolean
+        aggregateVersion:
+          type: integer
     ErrorResponse:
       type: object
       required:

@@ -12,11 +12,13 @@
 
 ### Session 2026-05-31
 
-- Q: What does the administrator-supplied practitioner identifier represent? → A: NPI.
-- Q: How should reviewers verify the end-to-end demonstration state? → A: Provide a read-only status view per NPI showing persisted, event emitted, event consumed, projection updated, and searchable.
-- Q: What practitioner data must the registration event carry for search projection? → A: NPI, names, specialty, city, and teleconsultation availability.
+- Q: What practitioner identifiers are stored in the MVP? → A: A stable practitionerId plus NPI as the canonical external identifier for US practitioners.
+- Q: How should reviewers verify the end-to-end demonstration state? → A: Use service-owned endpoints for PostgreSQL persistence, Elasticsearch projection visibility, and search discovery by practitionerId.
+- Q: What practitioner data must the registration event carry for search projection? → A: practitionerId, names, specialty, city, and teleconsultation availability.
 - Q: How should matching search results be ordered? → A: Display name ascending.
 - Q: Should search results support pagination in v1? → A: Yes, use limit and offset pagination.
+- Q: Who owns demonstration projection verification? → A: `practitioner-search-api` exposes `GET /admin/projections/practitioners/{id}` and reads Elasticsearch directly.
+- Q: How is indexer idempotency made durable? → A: Store processed event records in Elasticsearch index `processed-practitioner-events` by `eventId`.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -29,21 +31,23 @@ directory information needed for users to find them later.
 record and is required before any search result can exist.
 
 **Independent Test**: Register one practitioner and verify the practitioner can
-be retrieved or observed as persisted with the same NPI, name, specialty,
-city, and teleconsultation availability.
+be retrieved or observed as persisted with the same practitioner id, NPI, name,
+specialty, city, and teleconsultation availability.
 
 **Required Test Coverage**: Domain unit tests for practitioner registration
 rules; integration tests proving practitioner persistence and event emission
-with the complete public directory snapshot.
+with the search projection payload defined by the shared Kafka contract.
 
 **Acceptance Scenarios**:
 
-1. **Given** no practitioner exists with NPI `1234567890`, **When** an
-   administrator registers `1234567890` with first name, last name, specialty, city,
-   and teleconsultation availability, **Then** the practitioner is persisted
-   with exactly those public directory attributes.
-2. **Given** a practitioner already exists with NPI `1234567890`, **When** an
-   administrator registers another practitioner with NPI `1234567890`, **Then**
+1. **Given** no practitioner exists with practitioner id
+   `11111111-1111-1111-1111-111111111111`, **When** an administrator registers
+   that identifier with NPI `1234567890`, first name, last name, specialty, city,
+   and teleconsultation enabled, **Then** the practitioner is persisted with
+   exactly those public directory attributes.
+2. **Given** a practitioner already exists with practitioner id
+   `11111111-1111-1111-1111-111111111111`, **When** an administrator registers
+   another practitioner with the same id or NPI, **Then**
    the registration is rejected and the existing practitioner record is not
    changed.
 3. **Given** a practitioner registration succeeds, **When** the administrator
@@ -98,45 +102,47 @@ and makes the practitioner findable through search.
 **Why this priority**: This proves the first cloud-native slice works end to end
 while keeping registration independent from search indexing.
 
-**Independent Test**: Register one practitioner, observe persistence and event
-flow, wait until projection completion is observable, and then find the
-practitioner through search. The demonstration status for that NPI shows each
-step as complete.
+**Independent Test**: Register one practitioner, read the persisted practitioner
+from the registration service by internal id, poll the search service projection
+admin view by the same id until visible, and then find the practitioner through
+search.
 
 **Required Test Coverage**: Integration tests proving event emission, event
-consumption of the public directory snapshot, idempotent projection update, and
+consumption of the shared Kafka payload, idempotent projection update, and
 eventual search discovery.
 
 **Acceptance Scenarios**:
 
 1. **Given** a valid practitioner registration request, **When** registration
-   succeeds, **Then** the demonstration evidence shows the practitioner was
-   persisted and an event was emitted.
-2. **Given** a practitioner registration event was emitted, **When** the event is
-   consumed, **Then** the demonstration evidence shows the event was processed
-   and the search projection was updated.
-3. **Given** the search projection has processed the registration event, **When**
-   a user searches using matching filters, **Then** the practitioner appears in
-   the search results.
-4. **Given** registration has succeeded but projection has not completed yet,
+   succeeds through `POST /admin/practitioners`, **Then** the response includes
+   the internal practitioner id and confirms persistence/event acceptance.
+2. **Given** registration succeeded, **When** a reviewer calls
+   `GET /admin/practitioners/{id}`, **Then** the registration service returns
+   the PostgreSQL-backed practitioner record.
+3. **Given** the registration event was consumed, **When** a reviewer polls
+   `GET /admin/projections/practitioners/{id}`, **Then** the search service
+   returns the Elasticsearch projection without calling another microservice.
+4. **Given** the projection is visible, **When** a user searches with matching
+   specialty and city, **Then** the practitioner appears in the paginated search
+   results.
+5. **Given** registration has succeeded but projection has not completed yet,
    **When** a user immediately searches for the practitioner, **Then** the
    practitioner may be absent temporarily without causing registration failure.
-5. **Given** a reviewer requests the demonstration status for a registered NPI,
-   **When** the vertical slice has processed the registration end to end, **Then**
-   the status shows persisted, event emitted, event consumed, projection
-   updated, and searchable as complete.
 
 ### Edge Cases
 
-- Registration with a missing NPI, first name, last name, specialty,
-  city, or teleconsultation availability is rejected.
-- Registration with a practitioner NPI that is not valid is rejected.
-- Registration with a duplicate NPI is rejected.
+- Registration with a missing practitioner id, NPI, first name, last name,
+  specialty, city, or teleconsultation availability is rejected.
+- Registration with a practitioner id or NPI that is not valid is rejected.
+- Registration with a duplicate practitioner id or NPI is rejected.
 - Search with neither specialty nor city is rejected because this first feature
   only supports filtered searches.
 - Search with filters that have no matches returns an empty result set.
 - A registration event delivered more than once does not create duplicate search
   results or corrupt the projection.
+- A duplicate event delivered after the indexer restarts is still ignored based
+  on a durable processed-event record.
+- An older aggregate version never overwrites a newer practitioner projection.
 - Search results may temporarily omit a newly registered practitioner until the
   asynchronous projection completes.
 
@@ -145,46 +151,63 @@ eventual search discovery.
 ### Functional Requirements
 
 - **FR-001**: System MUST allow an administrator to register a practitioner with
-  a unique NPI, first name, last name, specialty, city, and
+  a unique practitioner id, NPI, first name, last name, specialty, city, and
   teleconsultation availability.
 - **FR-002**: System MUST reject practitioner registration when any required
   field is missing or invalid.
-- **FR-003**: System MUST reject practitioner registration when the NPI is not
-  exactly 10 digits or is already registered.
+- **FR-003**: System MUST reject practitioner registration when the practitioner
+  id or NPI is invalid or already registered.
 - **FR-004**: System MUST persist the registered practitioner as public
   practitioner directory data.
 - **FR-005**: System MUST emit a practitioner registration event after successful
-  persistence containing NPI, first name, last name, specialty, city, and
-  teleconsultation availability.
-- **FR-006**: System MUST complete the registration operation without waiting
+  persistence using the shared schema at `contracts/kafka/practitioner-created-event.schema.json`.
+- **FR-006**: The practitioner registration event payload MUST contain
+  practitionerId, firstName, lastName, specialty, city, and
+  teleconsultationEnabled.
+- **FR-007**: System MUST complete the registration operation without waiting
   for the search projection to update.
-- **FR-007**: System MUST consume practitioner registration events and update the
+- **FR-008**: System MUST consume practitioner registration events and update the
   searchable practitioner projection asynchronously.
-- **FR-008**: System MUST ensure duplicate delivery of the same registration
-  event does not create duplicate search results or corrupt projection data.
-- **FR-009**: Users MUST be able to search practitioners by specialty, city, or
+- **FR-009**: The indexer MUST store one processed-event document per
+  successfully processed event in Elasticsearch index
+  `processed-practitioner-events`, using eventId as the document id.
+- **FR-010**: Each processed-event document MUST contain eventId, aggregateId,
+  aggregateVersion, eventType, and processedAt.
+- **FR-011**: The practitioner Elasticsearch projection MUST store
+  aggregateVersion and MUST NOT be overwritten when an incoming event has an
+  aggregateVersion less than or equal to the indexed aggregateVersion.
+- **FR-012**: The indexer MUST handle duplicate delivery by checking eventId in
+  `processed-practitioner-events`, acknowledging already-processed events, and
+  leaving the practitioner projection unchanged.
+- **FR-013**: The indexer MUST document that processed-event and practitioner
+  projection writes are not transactionally atomic; deterministic upserts plus
+  aggregateVersion prevent stale overwrites in this MVP.
+- **FR-014**: Users MUST be able to search practitioners by specialty, city, or
   both specialty and city.
-- **FR-010**: Search results MUST include practitioner NPI, display name,
-  specialty, city, and teleconsultation availability.
-- **FR-011**: Display name MUST be formed from the registered first name and last
+- **FR-015**: Search results MUST include practitioner id, display name,
+  specialty, city, and teleconsultation enabled.
+- **FR-016**: Display name MUST be formed from the registered first name and last
   name in that order.
-- **FR-012**: Search with no specialty and no city MUST be rejected.
-- **FR-013**: Search with no matching practitioners MUST return an empty result
+- **FR-017**: Search with no specialty and no city MUST be rejected.
+- **FR-018**: Search with no matching practitioners MUST return an empty result
   set.
-- **FR-014**: Search results MUST be ordered by display name ascending.
-- **FR-015**: Search MUST support limit and offset pagination.
-- **FR-016**: Paginated search responses MUST include the returned items, the
+- **FR-019**: Search results MUST be ordered by display name ascending.
+- **FR-020**: Search MUST support limit and offset pagination.
+- **FR-021**: Paginated search responses MUST include the returned items, the
   applied limit, the applied offset, and whether additional matching results are
   available.
-- **FR-017**: System MUST expose demonstration evidence that shows practitioner
-  persistence, event emission, event consumption, projection update, and search
-  discovery.
-- **FR-018**: System MUST provide a read-only demonstration status for a
-  practitioner NPI showing whether persistence, event emission, event
-  consumption, projection update, and search discovery have completed.
-- **FR-019**: System MUST expose documentation for external service behavior and
+- **FR-022**: System MUST expose observable evidence of the complete
+  asynchronous vertical slice: persistence, event acceptance, event consumption,
+  projection update, and search discovery.
+- **FR-023**: The concrete projection verification mechanism MUST be
+  `GET /admin/projections/practitioners/{id}` in `practitioner-search-api`,
+  reading Elasticsearch directly and not calling another microservice.
+- **FR-024**: `practitioner-api` MUST expose `GET /admin/practitioners/{id}` to
+  prove PostgreSQL persistence and MUST NOT read Elasticsearch.
+- **FR-025**: `practitioner-indexer` MUST expose health endpoints only.
+- **FR-026**: System MUST expose documentation for external service behavior and
   practitioner registration event contract for this feature.
-- **FR-020**: System MUST expose health information sufficient to demonstrate
+- **FR-027**: System MUST expose health information sufficient to demonstrate
   that the vertical slice is available during local review.
 
 ### Scope Boundaries
@@ -201,20 +224,22 @@ eventual search discovery.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Practitioner**: Public directory record with unique NPI,
+- **Practitioner**: Public directory record with unique practitioner id, NPI,
   first name, last name, specialty, city, and teleconsultation availability.
 - **Practitioner Registration Event**: Notification that a practitioner was
-  registered. It carries the public directory snapshot needed for search
-  projection: NPI, first name, last name, specialty, city, and teleconsultation
-  availability.
-- **Search Result**: Public directory view containing practitioner NPI,
-  display name, specialty, city, and teleconsultation availability.
+  registered. It follows `contracts/kafka/practitioner-created-event.schema.json`
+  and carries practitionerId, firstName, lastName, specialty, city, and
+  teleconsultationEnabled.
+- **Search Result**: Public directory view containing practitioner id,
+  display name, specialty, city, and teleconsultation enabled.
 - **Projection Evidence**: Demonstration information showing that persistence,
   event emission, event consumption, projection update, and search discovery
   occurred for a registered practitioner.
-- **Demonstration Status**: Read-only view keyed by practitioner NPI that shows
-  whether persistence, event emission, event consumption, projection update, and
-  search discovery have completed.
+- **Processed Practitioner Event**: Durable Elasticsearch document in
+  `processed-practitioner-events` keyed by eventId with eventId, aggregateId,
+  aggregateVersion, eventType, and processedAt.
+- **Projection Verification**: Read-only admin view in practitioner-search-api
+  keyed by practitioner id that proves the Elasticsearch projection exists.
 
 ## Success Criteria *(mandatory)*
 
@@ -233,22 +258,32 @@ eventual search discovery.
   practitioner in 100% of acceptance test cases.
 - **SC-006**: Duplicate processing of the same registration event leaves exactly
   one searchable result for the practitioner in 100% of idempotency tests.
-- **SC-007**: For each successful end-to-end demonstration run, the status view
-  shows all five demonstration steps as complete for the registered NPI.
+- **SC-007**: Duplicate delivery after an indexer restart still leaves the
+  projection unchanged and records no second processed-event document in 100% of
+  restart idempotency tests.
 - **SC-008**: Searches with multiple matching practitioners return results in
   display-name ascending order in 100% of acceptance test cases.
 - **SC-009**: Paginated searches return the requested slice of ordered matching
   results with correct page information in 100% of pagination acceptance tests.
+- **SC-010**: An older aggregateVersion never overwrites a newer projection in
+  100% of stale-event tests.
+- **SC-011**: For each successful end-to-end demonstration run, the reviewer can
+  prove persistence via `GET /admin/practitioners/{id}`, projection visibility
+  via `GET /admin/projections/practitioners/{id}`, and search discovery via
+  `GET /practitioners/search`.
 
 ## Assumptions
 
-- Practitioner identifiers are NPIs supplied by the administrator and are unique
-  within CareFinder.
+- Practitioner records store both `practitionerId` and NPI. `practitionerId` is
+  the aggregate identifier used by Kafka and API path lookups; NPI is the
+  canonical external identifier for US practitioners and is unique when present.
 - Specialty and city matching are exact, case-insensitive text matches for this
   first feature.
-- Teleconsultation availability is a required boolean value.
+- Teleconsultation enabled is a required boolean value.
 - Search result display names are compared case-insensitively for ordering.
 - Default pagination values are chosen during planning, but every search request
   can specify limit and offset.
+- Schema Registry is deferred; JSON schema files are version-controlled contract
+  artifacts for this MVP.
 - Local demonstration uses public practitioner directory data only and does not
   include patient data or protected health information.

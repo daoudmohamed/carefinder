@@ -7,9 +7,9 @@ search, and find it through a paginated search API.
 
 ## Applications
 
-- `practitioner-api`: registers practitioners, persists PostgreSQL source-of-truth data, emits practitioner events, and exposes demonstration status.
-- `practitioner-indexer`: consumes practitioner events and maintains the Elasticsearch projection idempotently.
-- `practitioner-search-api`: searches the Elasticsearch projection by specialty, city, or both with display-name sorting and pagination.
+- `practitioner-api`: registers practitioners, persists PostgreSQL source-of-truth data, emits practitioner events, and exposes an admin persistence lookup.
+- `practitioner-indexer`: consumes practitioner events, maintains the Elasticsearch projection idempotently, and exposes health endpoints only.
+- `practitioner-search-api`: searches the Elasticsearch projection by specialty, city, or both with pagination, and exposes an admin projection lookup.
 
 ## Local Startup
 
@@ -38,14 +38,17 @@ flowchart LR
     API -- PractitionerCreated<br/>Kafka key aggregateId --> Kafka[(Kafka)]
     Kafka --> Indexer[practitioner-indexer]
     Indexer --> ES[(Elasticsearch practitioners index)]
+    Indexer --> PE[(processed-practitioner-events)]
     User[User] --> SearchAPI[practitioner-search-api]
     SearchAPI --> ES
     Reviewer[Reviewer] --> API
+    Reviewer --> SearchAPI
 ```
 
 PostgreSQL is the transactional source of truth. Elasticsearch is an
 asynchronous searchable projection. Kafka events use the CareFinder envelope and
-consumers must be idempotent.
+consumers must be idempotent. Processed event records are stored durably in
+Elasticsearch with `eventId` as the document ID.
 
 ## Current Feature
 

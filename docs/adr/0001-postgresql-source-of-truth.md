@@ -7,8 +7,8 @@ Accepted
 ## Context
 
 CareFinder must register practitioners transactionally and prevent duplicate
-NPIs. Search is eventually consistent and must not become the authoritative
-record for practitioner data.
+practitioner identifiers. Search is eventually consistent and must not become
+the authoritative record for practitioner data.
 
 ## Decision
 

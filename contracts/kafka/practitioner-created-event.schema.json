@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://carefinder.local/schemas/practitioner-created-event.schema.json",
+  "$id": "https://carefinder.local/contracts/kafka/practitioner-created-event.schema.json",
   "title": "PractitionerCreatedEvent",
   "type": "object",
   "required": [
@@ -27,8 +27,7 @@
     },
     "aggregateVersion": {
       "type": "integer",
-      "minimum": 1,
-      "const": 1
+      "minimum": 1
     },
     "occurredAt": {
       "type": "string",
@@ -36,22 +35,22 @@
     },
     "schemaVersion": {
       "type": "integer",
-      "const": 1
+      "minimum": 1
     },
     "payload": {
       "type": "object",
       "required": [
-        "npi",
+        "practitionerId",
         "firstName",
         "lastName",
         "specialty",
         "city",
-        "teleconsultationAvailable"
+        "teleconsultationEnabled"
       ],
       "properties": {
-        "npi": {
+        "practitionerId": {
           "type": "string",
-          "pattern": "^[0-9]{10}$"
+          "format": "uuid"
         },
         "firstName": {
           "type": "string",
@@ -69,7 +68,7 @@
           "type": "string",
           "minLength": 1
         },
-        "teleconsultationAvailable": {
+        "teleconsultationEnabled": {
           "type": "boolean"
         }
       },
