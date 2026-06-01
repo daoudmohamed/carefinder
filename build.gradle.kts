@@ -9,19 +9,39 @@ allprojects {
     version = "0.1.0"
 }
 
+val awaitilityVersion = "4.3.0"
+val assertjVersion = "3.27.3"
+val jsonSchemaValidatorVersion = "3.0.0"
+val restAssuredVersion = "5.5.6"
+val testcontainersVersion = "1.21.3"
+
+extra["awaitilityVersion"] = awaitilityVersion
+extra["assertjVersion"] = assertjVersion
+extra["jsonSchemaValidatorVersion"] = jsonSchemaValidatorVersion
+extra["restAssuredVersion"] = restAssuredVersion
+extra["testcontainersVersion"] = testcontainersVersion
+
 subprojects {
     apply(plugin = "org.jetbrains.kotlin.jvm")
     apply(plugin = "org.jetbrains.kotlin.plugin.allopen")
-    apply(plugin = "io.quarkus")
+
+    val isQuarkusApplication = path.startsWith(":apps:")
+    if (isQuarkusApplication) {
+        apply(plugin = "io.quarkus")
+    }
 
     dependencies {
-        "implementation"(enforcedPlatform("io.quarkus.platform:quarkus-bom:3.36.0"))
-        "implementation"("io.quarkus:quarkus-kotlin")
-        "implementation"("com.fasterxml.jackson.module:jackson-module-kotlin")
-        "testImplementation"("io.quarkus:quarkus-junit5")
-        "testImplementation"("io.rest-assured:rest-assured")
-        "testImplementation"("org.assertj:assertj-core:3.27.3")
-        "testImplementation"("com.networknt:json-schema-validator:3.0.0")
+        if (isQuarkusApplication) {
+            "implementation"(enforcedPlatform("io.quarkus.platform:quarkus-bom:3.36.0"))
+            "implementation"("io.quarkus:quarkus-kotlin")
+            "implementation"("com.fasterxml.jackson.module:jackson-module-kotlin")
+            "testImplementation"("io.quarkus:quarkus-junit5")
+        }
+        "testImplementation"("io.rest-assured:rest-assured:$restAssuredVersion")
+        "testImplementation"("org.assertj:assertj-core:$assertjVersion")
+        "testImplementation"("org.awaitility:awaitility-kotlin:$awaitilityVersion")
+        "testImplementation"("org.testcontainers:junit-jupiter:$testcontainersVersion")
+        "testImplementation"("com.networknt:json-schema-validator:$jsonSchemaValidatorVersion")
     }
 
     extensions.configure<org.jetbrains.kotlin.allopen.gradle.AllOpenExtension>("allOpen") {
@@ -43,6 +63,9 @@ subprojects {
     }
 
     tasks.withType<Test>().configureEach {
-        systemProperty("java.util.logging.manager", "org.jboss.logmanager.LogManager")
+        useJUnitPlatform()
+        if (isQuarkusApplication) {
+            systemProperty("java.util.logging.manager", "org.jboss.logmanager.LogManager")
+        }
     }
 }

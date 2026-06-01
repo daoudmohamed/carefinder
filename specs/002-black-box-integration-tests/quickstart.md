@@ -1,8 +1,7 @@
 # Quickstart: Black-Box Integration Tests
 
-This runbook describes the intended reviewer workflow for the planned test
-feature. It is a planning artifact; exact Gradle task names may be finalized
-during implementation.
+This runbook describes the reviewer workflow for the implemented black-box
+integration test feature.
 
 ## Prerequisites
 
@@ -15,12 +14,10 @@ during implementation.
 Per-service tests run in each application module with `@QuarkusTest` and real
 infrastructure supplied by Quarkus Dev Services or explicit Testcontainers.
 
-Planned commands:
-
 ```bash
-./gradlew :apps:practitioner-api:test
-./gradlew :apps:practitioner-indexer:test
-./gradlew :apps:practitioner-search-api:test
+./gradlew :apps:practitioner-api:test --tests '*PractitionerRegistrationIT' --tests '*PractitionerEventPublicationIT' --tests '*PractitionerProducerContractIT'
+./gradlew :apps:practitioner-indexer:test --tests '*PractitionerIndexingIT' --tests '*DurableIdempotencyIT' --tests '*AggregateVersionProtectionIT' --tests '*PractitionerConsumerContractIT'
+./gradlew :apps:practitioner-search-api:test --tests '*PractitionerSearchIT' --tests '*PractitionerProjectionStatusIT' --tests '*PractitionerSearchPaginationIT'
 ```
 
 Expected coverage:
@@ -36,10 +33,10 @@ Expected coverage:
 Packaged smoke tests use `@QuarkusIntegrationTest` to verify runnable service
 artifacts through HTTP.
 
-Planned command shape:
-
 ```bash
-./gradlew quarkusIntTest
+./gradlew :apps:practitioner-api:quarkusIntTest --tests '*PractitionerApiSmokeIT'
+./gradlew :apps:practitioner-indexer:quarkusIntTest --tests '*PractitionerIndexerSmokeIT'
+./gradlew :apps:practitioner-search-api:quarkusIntTest --tests '*PractitionerSearchApiSmokeIT'
 ```
 
 ## Full Platform E2E
@@ -48,10 +45,8 @@ The dedicated `e2e-tests` module starts real infrastructure and all three
 CareFinder applications, then verifies the registration-to-search flow through
 HTTP final assertions.
 
-Planned command:
-
 ```bash
-./gradlew :e2e-tests:test
+./gradlew :e2e-tests:test --tests '*PractitionerRegistrationToSearchE2E'
 ```
 
 Expected scenario:
@@ -81,3 +76,7 @@ CI must provide Docker access for Testcontainers. The E2E module should run
 after service artifacts are built so the harness can start the packaged
 applications deterministically. Tests must not depend on execution order and
 must use unique practitioner identifiers.
+
+The GitHub Actions workflow is `.github/workflows/black-box-integration-tests.yml`.
+It publishes Gradle/JUnit reports from `build/test-results` and `build/reports/tests`
+for troubleshooting failed service or E2E runs.

@@ -31,6 +31,13 @@ Use REST Assured for HTTP assertions and Awaitility for all eventual consistency
 checks. Use Testcontainers where deterministic startup, cleanup, restart
 behavior, logs, and CI execution matter.
 
+Run the implemented suites with:
+
+- `./gradlew :apps:practitioner-api:test --tests '*PractitionerRegistrationIT' --tests '*PractitionerEventPublicationIT' --tests '*PractitionerProducerContractIT'`
+- `./gradlew :apps:practitioner-indexer:test --tests '*PractitionerIndexingIT' --tests '*DurableIdempotencyIT' --tests '*AggregateVersionProtectionIT' --tests '*PractitionerConsumerContractIT'`
+- `./gradlew :apps:practitioner-search-api:test --tests '*PractitionerSearchIT' --tests '*PractitionerProjectionStatusIT' --tests '*PractitionerSearchPaginationIT'`
+- `./gradlew :e2e-tests:test --tests '*PractitionerRegistrationToSearchE2E'`
+
 Use the real shared Kafka JSON schema for producer and consumer contract tests.
 Do not introduce a Schema Registry in this MVP.
 
@@ -48,3 +55,5 @@ CareFinder platform and is not introduced while the MVP has no such dependency.
 - E2E tests will be slower than unit or service-local tests, so they are kept in
   a dedicated module and can be scheduled separately in CI.
 - No production service is allowed to depend on the E2E orchestration code.
+- CI must provide Docker access, bounded job timeouts, and test report artifacts
+  for per-service, packaged smoke, and E2E jobs.
