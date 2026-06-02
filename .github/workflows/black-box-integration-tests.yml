@@ -1,0 +1,130 @@
+name: Black Box Integration Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "00*-*"
+
+permissions:
+  contents: read
+
+env:
+  TESTCONTAINERS_RYUK_DISABLED: "false"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+jobs:
+  practitioner-api:
+    name: Practitioner API Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Run practitioner-api tests
+        run: ./gradlew :apps:practitioner-api:test --tests '*PractitionerRegistrationIT' --tests '*PractitionerEventPublicationIT' --tests '*PractitionerProducerContractIT'
+      - name: Upload practitioner-api test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: practitioner-api-test-reports
+          path: |
+            apps/practitioner-api/build/test-results
+            apps/practitioner-api/build/reports/tests
+
+  practitioner-indexer:
+    name: Practitioner Indexer Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Run practitioner-indexer tests
+        run: ./gradlew :apps:practitioner-indexer:test --tests '*PractitionerIndexingIT' --tests '*DurableIdempotencyIT' --tests '*AggregateVersionProtectionIT' --tests '*PractitionerConsumerContractIT'
+      - name: Upload practitioner-indexer test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: practitioner-indexer-test-reports
+          path: |
+            apps/practitioner-indexer/build/test-results
+            apps/practitioner-indexer/build/reports/tests
+
+  practitioner-search-api:
+    name: Practitioner Search API Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Run practitioner-search-api tests
+        run: ./gradlew :apps:practitioner-search-api:test --tests '*PractitionerSearchIT' --tests '*PractitionerProjectionStatusIT' --tests '*PractitionerSearchPaginationIT'
+      - name: Upload practitioner-search-api test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: practitioner-search-api-test-reports
+          path: |
+            apps/practitioner-search-api/build/test-results
+            apps/practitioner-search-api/build/reports/tests
+
+  packaged-smoke:
+    name: Packaged Smoke Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Run packaged smoke tests
+        run: ./gradlew :apps:practitioner-api:quarkusIntTest --tests '*PractitionerApiSmokeIT' :apps:practitioner-indexer:quarkusIntTest --tests '*PractitionerIndexerSmokeIT' :apps:practitioner-search-api:quarkusIntTest --tests '*PractitionerSearchApiSmokeIT'
+      - name: Upload packaged smoke test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: packaged-smoke-test-reports
+          path: |
+            apps/*/build/test-results
+            apps/*/build/reports/tests
+
+  e2e:
+    name: Full Platform E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs:
+      - practitioner-api
+      - practitioner-indexer
+      - practitioner-search-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Run full-platform E2E test
+        run: ./gradlew :e2e-tests:test --tests '*PractitionerRegistrationToSearchE2E'
+      - name: Upload E2E test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-reports
+          path: |
+            e2e-tests/build/test-results
+            e2e-tests/build/reports/tests

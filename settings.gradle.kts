@@ -17,4 +17,4 @@ rootProject.name = "carefinder"
 include("apps:practitioner-api")
 include("apps:practitioner-indexer")
 include("apps:practitioner-search-api")
-
+include("e2e-tests")

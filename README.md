@@ -45,11 +45,46 @@ curl -s http://localhost:8082/admin/projections/practitioners/11111111-1111-1111
 curl -s 'http://localhost:8082/practitioners/search?specialty=Cardiology&city=Tunis&limit=10&offset=0'
 ```
 
-Run tests:
+Run all tests:
 
 ```bash
 ./gradlew test
 ```
+
+## Black-Box Integration Tests
+
+Feature `002-black-box-integration-tests` adds a second verification layer:
+
+- per-service `@QuarkusTest` integration tests with real PostgreSQL, Kafka, and
+  Elasticsearch;
+- packaged smoke tests with `@QuarkusIntegrationTest`;
+- a dedicated `e2e-tests` module that verifies registration-to-search behavior
+  through HTTP APIs with REST Assured and Awaitility.
+
+Per-service commands:
+
+```bash
+./gradlew :apps:practitioner-api:test --tests '*PractitionerRegistrationIT' --tests '*PractitionerEventPublicationIT' --tests '*PractitionerProducerContractIT'
+./gradlew :apps:practitioner-indexer:test --tests '*PractitionerIndexingIT' --tests '*DurableIdempotencyIT' --tests '*AggregateVersionProtectionIT' --tests '*PractitionerConsumerContractIT'
+./gradlew :apps:practitioner-search-api:test --tests '*PractitionerSearchIT' --tests '*PractitionerProjectionStatusIT' --tests '*PractitionerSearchPaginationIT'
+```
+
+Packaged smoke commands:
+
+```bash
+./gradlew :apps:practitioner-api:quarkusIntTest --tests '*PractitionerApiSmokeIT'
+./gradlew :apps:practitioner-indexer:quarkusIntTest --tests '*PractitionerIndexerSmokeIT'
+./gradlew :apps:practitioner-search-api:quarkusIntTest --tests '*PractitionerSearchApiSmokeIT'
+```
+
+Full-platform E2E command:
+
+```bash
+./gradlew :e2e-tests:test --tests '*PractitionerRegistrationToSearchE2E'
+```
+
+See [specs/002-black-box-integration-tests/plan.md](specs/002-black-box-integration-tests/plan.md)
+and [docs/testing/black-box-integration-tests.md](docs/testing/black-box-integration-tests.md).
 
 ## Architecture
 
@@ -74,4 +109,4 @@ Elasticsearch with `eventId` as the document ID.
 
 ## Current Feature
 
-See [specs/001-practitioner-search-slice/plan.md](specs/001-practitioner-search-slice/plan.md).
+See [specs/002-black-box-integration-tests/plan.md](specs/002-black-box-integration-tests/plan.md).
